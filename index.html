@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="LinktoQR - Turn any link into a beautiful QR code in seconds. Free, open source, and privacy-friendly." />
+    <meta name="theme-color" content="#6c5ce7" />
+  <meta name="github-repo" content="https://github.com/quan-dev18/LinktoQR" />
+    <meta property="og:title" content="LinktoQR - Fast & Friendly QR Code Generator" />
+    <meta property="og:description" content="Turn any link into a beautiful, customizable QR code. Free and open source." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>LinktoQR - Fast & Friendly QR Code Generator</title>
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-a" aria-hidden="true"></div>
+    <div class="bg-shape bg-shape-b" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#" aria-label="LinktoQR home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="8" height="8" rx="2" fill="currentColor"/>
+              <rect x="14" y="2" width="8" height="8" rx="2" fill="currentColor"/>
+              <rect x="2" y="14" width="8" height="8" rx="2" fill="currentColor"/>
+              <rect x="5" y="5" width="2" height="2" rx="0.5" fill="#fff"/>
+              <rect x="17" y="5" width="2" height="2" rx="0.5" fill="#fff"/>
+              <rect x="5" y="17" width="2" height="2" rx="0.5" fill="#fff"/>
+              <path d="M14 14h2v2h-2zM16 16h2v2h-2zM18 14h2v2h-2zM20 16h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2zM20 20h2v2h-2zM14 20h2v2h-2z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-name">Link<span class="brand-accent">to</span>QR</span>
+        </a>
+
+        <div class="header-actions">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button class="lang-btn active" data-lang="en" type="button" aria-pressed="true">EN</button>
+            <button class="lang-btn" data-lang="vi" type="button" aria-pressed="false">VI</button>
+          </div>
+          <a class="github-link" href="https://github.com/" target="_blank" rel="noopener noreferrer" id="githubLink" aria-label="View source on GitHub" title="GitHub">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.59 2 12.253c0 4.515 2.865 8.342 6.839 9.693.5.095.682-.221.682-.492 0-.242-.009-.885-.014-1.737-2.782.62-3.369-1.37-3.369-1.37-.455-1.185-1.11-1.5-1.11-1.5-.908-.637.069-.624.069-.624 1.003.072 1.531 1.056 1.531 1.056.892 1.565 2.341 1.113 2.91.851.091-.662.35-1.113.636-1.369-2.22-.259-4.555-1.139-4.555-5.07 0-1.12.39-2.036 1.029-2.754-.103-.26-.446-1.303.098-2.716 0 0 .84-.275 2.75 1.052A9.38 9.38 0 0 1 12 7.96a9.38 9.38 0 0 1 2.504.346c1.909-1.327 2.748-1.052 2.748-1.052.546 1.413.202 2.456.1 2.716.64.718 1.028 1.634 1.028 2.754 0 3.941-2.339 4.809-4.566 5.063.359.318.678.944.678 1.902 0 1.373-.012 2.48-.012 2.816 0 .273.18.591.688.491C19.138 20.592 22 16.767 22 12.253 22 6.59 17.523 2 12 2Z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <p class="eyebrow" data-i18n="eyebrow">Free &bull; Open Source &bull; No sign-up</p>
+        <h1 class="hero-title">
+          <span data-i18n="heroTitle1">Turn any link into a</span>
+          <span class="hero-highlight" data-i18n="heroTitle2">beautiful QR code</span>
+        </h1>
+        <p class="hero-sub" data-i18n="heroSub">Fast, friendly, and private. Your link stays in your browser &mdash; we never store it.</p>
+      </section>
+
+      <section class="workspace container" aria-label="QR code generator">
+        <div class="panel panel-controls">
+          <div class="card">
+            <div class="card-header">
+              <span class="step-badge">1</span>
+              <div>
+                <h2 class="card-title" data-i18n="step1Title">Your link</h2>
+                <p class="card-desc" data-i18n="step1Desc">Paste any URL. The QR code updates instantly.</p>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="urlInput" data-i18n="urlLabel">Website URL</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                </span>
+                <input id="urlInput" class="text-input" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://example.com" value="https://example.com" />
+                <button type="button" class="clear-btn" id="clearUrlBtn" aria-label="Clear URL" title="Clear">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+              <p class="field-hint" id="urlHint" data-i18n="urlHint">Tip: include https:// for the most reliable scans.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="step-badge">2</span>
+              <div>
+                <h2 class="card-title" data-i18n="step2Title">Customize</h2>
+                <p class="card-desc" data-i18n="step2Desc">Make it yours with colors, shapes, and a logo.</p>
+              </div>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="Customization options">
+              <button class="tab active" role="tab" aria-selected="true" aria-controls="tab-style" id="tabBtnStyle" data-tab="style" type="button" data-i18n="tabStyle">Style</button>
+              <button class="tab" role="tab" aria-selected="false" aria-controls="tab-color" id="tabBtnColor" data-tab="color" type="button" data-i18n="tabColor">Color</button>
+              <button class="tab" role="tab" aria-selected="false" aria-controls="tab-logo" id="tabBtnLogo" data-tab="logo" type="button" data-i18n="tabLogo">Logo</button>
+            </div>
+
+            <div class="tab-panel active" role="tabpanel" id="tab-style" aria-labelledby="tabBtnStyle">
+              <div class="field">
+                <label class="field-label" for="dotStyle" data-i18n="dotStyleLabel">Dot style</label>
+                <div class="select-wrap">
+                  <select id="dotStyle" class="select-input">
+                    <option value="rounded" data-i18n="dotRounded">Rounded</option>
+                    <option value="dots" data-i18n="dotDots">Dots</option>
+                    <option value="classy" data-i18n="dotClassy">Classy</option>
+                    <option value="classy-rounded" data-i18n="dotClassyRounded">Classy rounded</option>
+                    <option value="square" data-i18n="dotSquare">Square</option>
+                    <option value="extra-rounded" data-i18n="dotExtraRounded">Extra rounded</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label class="field-label" for="cornerSquareStyle" data-i18n="cornerSquareLabel">Corner frame</label>
+                  <div class="select-wrap">
+                    <select id="cornerSquareStyle" class="select-input">
+                      <option value="extra-rounded" data-i18n="cornerExtraRounded">Extra rounded</option>
+                      <option value="dot" data-i18n="cornerDot">Dot</option>
+                      <option value="square" data-i18n="cornerSquare">Square</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="cornerDotStyle" data-i18n="cornerDotLabel">Corner dot</label>
+                  <div class="select-wrap">
+                    <select id="cornerDotStyle" class="select-input">
+                      <option value="dot" data-i18n="cornerDotDot">Dot</option>
+                      <option value="square" data-i18n="cornerDotSquare">Square</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="tab-color" aria-labelledby="tabBtnColor" hidden>
+              <div class="field-row">
+                <div class="field">
+                  <label class="field-label" for="fgColor" data-i18n="fgColorLabel">QR color</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="fgColor" class="color-input" value="#4f46e5" />
+                    <input type="text" id="fgColorText" class="color-text" value="#4f46e5" maxlength="7" aria-label="QR color hex value" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="bgColor" data-i18n="bgColorLabel">Background</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="bgColor" class="color-input" value="#ffffff" />
+                    <input type="text" id="bgColorText" class="color-text" value="#ffffff" maxlength="7" aria-label="Background color hex value" />
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <label class="toggle-row" for="useGradient">
+                  <input type="checkbox" id="useGradient" class="toggle-input" />
+                  <span class="toggle-ui" aria-hidden="true"></span>
+                  <span class="toggle-label" data-i18n="gradientLabel">Use gradient color</span>
+                </label>
+              </div>
+              <div class="field field-gradient" id="gradientOptions">
+                <label class="field-label" for="gradientColor" data-i18n="gradientColorLabel">Gradient end color</label>
+                <div class="color-input-wrap">
+                  <input type="color" id="gradientColor" class="color-input" value="#06b6d4" />
+                  <input type="text" id="gradientColorText" class="color-text" value="#06b6d4" maxlength="7" aria-label="Gradient color hex value" />
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="tab-logo" aria-labelledby="tabBtnLogo" hidden>
+              <div class="field">
+                <span class="field-label" data-i18n="logoLabel">Center logo (optional)</span>
+                <div class="logo-upload">
+                  <div class="logo-preview" id="logoPreview">
+                    <svg class="logo-placeholder-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="3"/>
+                      <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/>
+                      <path d="M21 15l-4.8-4.8a1 1 0 0 0-1.4 0L5 20"/>
+                    </svg>
+                    <span class="logo-placeholder-text" data-i18n="logoPlaceholder">No logo</span>
+                    <img id="logoPreviewImg" alt="Logo preview" />
+                  </div>
+                  <div class="logo-actions">
+                    <label class="btn btn-secondary btn-small" for="logoInput">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+                      <span data-i18n="uploadLogo">Upload logo</span>
+                    </label>
+                    <input type="file" id="logoInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" class="sr-only" />
+                    <button type="button" class="btn btn-ghost btn-small" id="removeLogoBtn" disabled>
+                      <span data-i18n="removeLogo">Remove</span>
+                    </button>
+                  </div>
+                </div>
+                <p class="field-hint" data-i18n="logoHint">PNG, JPG, SVG or WebP. Your image stays on your device.</p>
+              </div>
+              <div class="field">
+                <div class="field-label-row">
+                  <label class="field-label" for="logoSize" data-i18n="logoSizeLabel">Logo size</label>
+                  <span class="field-value" id="logoSizeValue">35%</span>
+                </div>
+                <input type="range" id="logoSize" class="range-input" min="20" max="45" value="35" />
+              </div>
+              <div class="field">
+                <label class="toggle-row" for="logoMargin">
+                  <input type="checkbox" id="logoMargin" class="toggle-input" checked />
+                  <span class="toggle-ui" aria-hidden="true"></span>
+                  <span class="toggle-label" data-i18n="logoMarginLabel">Add space around logo</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel panel-preview">
+          <div class="card card-preview">
+            <div class="preview-header">
+              <div>
+                <p class="preview-label" data-i18n="previewLabel">Live preview</p>
+                <p class="preview-url" id="previewUrlText">https://example.com</p>
+              </div>
+              <span class="status-pill" id="statusPill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="statusText" data-i18n="statusReady">Ready</span>
+              </span>
+            </div>
+
+            <div class="qr-frame">
+              <div class="qr-canvas" id="qrCanvas" aria-label="QR code preview" role="img"></div>
+            </div>
+
+            <p class="scan-note">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-2px; flex-shrink:0;"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span data-i18n="scanNote">Scans to the exact link you entered.</span>
+            </p>
+
+            <div class="download-actions">
+              <button type="button" class="btn btn-primary" id="downloadPngBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+                <span data-i18n="downloadPng">Download PNG</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="downloadSvgBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+                <span data-i18n="downloadSvg">Download SVG</span>
+              </button>
+            </div>
+            <p class="download-hint" data-i18n="downloadHint">PNG is great for sharing. SVG is perfect for print.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="features container" aria-label="Features">
+        <div class="feature">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3 data-i18n="featFastTitle">Instant</h3>
+          <p data-i18n="featFastDesc">Your QR code updates as you type. No waiting, no clicks.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 22s8-4 8-10V7l-8-4-8 4v5c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 data-i18n="featPrivateTitle">Private</h3>
+          <p data-i18n="featPrivateDesc">Everything runs in your browser. Your links never leave your device.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M16 3h5v5"/><path d="M21 3 12 12"/></svg>
+          </div>
+          <h3 data-i18n="featOpenTitle">Open source</h3>
+          <p data-i18n="featOpenDesc">Free forever. Inspect the code, fork it, and make it your own.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-left">
+          <span class="footer-brand">LinktoQR</span>
+          <span class="footer-sep" aria-hidden="true">&middot;</span>
+          <span data-i18n="footerNote">Made with care. No tracking.</span>
+        </p>
+        <p class="footer-right">
+          <a class="footer-link" href="https://github.com/" target="_blank" rel="noopener noreferrer" id="githubLinkFooter">
+            <span data-i18n="footerSource">Source on GitHub</span>
+          </a>
+        </p>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/qr-code-styling@1.9.2/lib/qr-code-styling.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
